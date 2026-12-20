@@ -1,0 +1,33 @@
+{
+  "schema": "coinfox_wire_story_v1",
+  "status": "published",
+  "slug": "sample-review",
+  "headline": "Simulation \u00b7 A forecast that missed its target",
+  "deck": "A fictional close of 106 falls outside the predeclared range. The original note remains available.",
+  "body": [
+    "The example forecast specified a range of 100 through 105. In this exercise, 106 was the final observation.",
+    "All observations and timestamps are simulated. Nothing here reports an actual market move or a trading result."
+  ],
+  "published_at": "2025-04-02T20:30:00.000Z",
+  "tags": [
+    "simulation",
+    "research"
+  ],
+  "tickers": [
+    "ES"
+  ],
+  "sources": [
+    {
+      "label": "CME Group \u00b7 contract background only",
+      "url": "https://www.cmegroup.com/markets/equities/sp/e-mini-sandp500.html"
+    }
+  ],
+  "market_view": {
+    "kind": "review",
+    "call_slug": "sample-range",
+    "verdict": "invalidated",
+    "note": "The fictional reference finished one point above the upper bound.",
+    "call_seen_live_at": "2025-04-02T14:01:00.000Z",
+    "evidence_at": "2025-04-02T20:05:00.000Z"
+  }
+}

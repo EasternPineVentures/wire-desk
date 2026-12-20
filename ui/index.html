@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <title>Wire Desk</title>
+  <link rel="stylesheet" href="/desk/desk.css">
+  <script defer src="/desk/desk.js"></script>
+</head>
+<body>
+  <a class="skip" href="#headline">Skip to the editor</a>
+  <header class="masthead wrap">
+    <div class="identity"><span class="brand" id="brand"></span><h1>Wire Desk</h1></div>
+    <div class="context"><span class="local"><svg width="14" height="16" viewBox="0 0 14 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="1.5" y="7" width="11" height="8" rx="1"/><path d="M4 7V4.5a3 3 0 0 1 6 0V7M7 10v2"/></svg> Private edition</span><span id="today"></span></div>
+  </header>
+  <p class="wrap demo" id="demo" hidden>Demo edition · Stories in the sample archive are synthetic.</p>
+  <div class="toolbar">
+    <div class="wrap tools">
+      <div class="saved"><span id="saved">Loading desk…</span></div>
+      <div class="actions">
+        <button type="button" class="bare" id="new" disabled>New story</button>
+        <button type="button" id="save" disabled>Save draft</button>
+        <button type="button" class="primary" id="preview" disabled>Preview <span aria-hidden="true">↗</span></button>
+      </div>
+    </div>
+  </div>
+  <main class="wrap">
+    <noscript>Enable JavaScript to use the private editor.</noscript>
+    <div id="message" tabindex="-1" role="status" aria-live="polite" hidden></div>
+    <div id="review-strip" hidden>
+      <div><strong>Private preview ready</strong><a id="reopen" target="_blank" rel="noopener">Read preview ↗</a></div>
+      <button class="primary" type="button" id="accept">Add to private edition</button>
+    </div>
+    <div class="workspace">
+      <form id="editor" autocomplete="off">
+        <fieldset id="fields" disabled>
+          <legend class="visually-hidden">Story editor</legend>
+          <fieldset class="format">
+            <legend class="eyebrow">Story format</legend>
+            <div class="kinds">
+              <label><input type="radio" name="kind" value="note" checked><span>Market note</span></label>
+              <label><input type="radio" name="kind" value="call"><span>Futures call</span></label>
+              <label><input type="radio" name="kind" value="review"><span>Call review</span></label>
+            </div>
+          </fieldset>
+          <div class="copy">
+            <div class="caption"><label for="headline">Headline</label><span id="headline-count">0 / 140</span></div>
+            <textarea id="headline" rows="1" required minlength="12" maxlength="140" aria-describedby="headline-count" placeholder="What moved the market?"></textarea>
+            <div class="caption"><label for="deck">Summary</label><span id="deck-count">0 / 320</span></div>
+            <textarea id="deck" rows="2" required minlength="24" maxlength="320" aria-describedby="deck-count" placeholder="Lead with the move, its timing and why it matters."></textarea>
+            <div class="caption"><label for="body">Story</label><span id="words">0 words</span></div>
+            <textarea id="body" rows="7" required aria-describedby="body-help" placeholder="Start with what you observed. Explain what remains uncertain."></textarea>
+            <p class="hint" id="body-help">Leave a blank line between paragraphs. Use 20–1,500 characters per paragraph.</p>
+          </div>
+
+          <fieldset class="section" id="call-fields" hidden disabled>
+            <legend>Futures call</legend>
+            <div class="columns three">
+              <label>Contract<select id="instrument"><option>ES</option><option>NQ</option><option>RTY</option></select></label>
+              <label>Expiry<select id="month"></select></label>
+              <label>Direction<select id="direction" required><option value="">Choose…</option><option value="higher">Higher</option><option value="lower">Lower</option><option value="range">Range</option></select></label>
+            </div>
+            <label>Thesis<textarea id="thesis" required rows="2" minlength="20" maxlength="500" placeholder="What should happen by the review time, and why?"></textarea></label>
+            <label>Invalidation<textarea id="invalidation" rows="2" required minlength="10" maxlength="400" placeholder="What observable move would change this view?"></textarea></label>
+            <label>Review time<span class="zone"></span><input id="review-at" type="datetime-local" required></label>
+          </fieldset>
+
+          <fieldset class="section" id="review-fields" hidden disabled>
+            <legend>Call review</legend>
+            <label>Original call<select id="original" required><option value="">Select a call…</option></select></label>
+            <p class="hint" id="original-facts"></p>
+            <label>Outcome<select id="verdict"><option value="unresolved">Unresolved</option><option value="supported">Supported</option><option value="invalidated">Invalidated</option></select></label>
+            <label>Evidence and reasoning<textarea id="note" required rows="3" minlength="20" maxlength="700" placeholder="What happened during the original review window?"></textarea></label>
+            <p class="hint">A resolved review requires an observation of the original public call and later outcome evidence. A private preview cannot establish either.</p>
+            <div class="columns">
+              <label>First seen in public<span class="zone"></span><input id="seen" type="datetime-local" step="1"></label>
+              <label>Evidence observed<span class="zone"></span><input id="evidence" type="datetime-local" step="1"></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="section">
+            <legend>Sources</legend>
+            <p class="hint">Use public HTTPS links to documents or reporting. Include at least one source.</p>
+            <div id="sources"></div>
+            <button id="more" class="link" type="button">+ Add source</button>
+          </fieldset>
+          <fieldset class="section">
+            <legend>Story details</legend>
+            <div class="columns">
+              <label>Tags<input id="tags" placeholder="rates, economy"></label>
+              <label>Symbols<input id="tickers" placeholder="ES, NQ"></label>
+            </div>
+            <p class="hint">Separate entries with commas. Up to eight of each.</p>
+            <label>Story address<span class="path"><span>/wire/</span><input required id="slug" maxlength="80" pattern="[a-z0-9]+(?:-[a-z0-9]+)*" placeholder="story-name" autocomplete="off" spellcheck="false"></span></label>
+            <p class="hint">Generated from the headline. Edit it to set a different address.</p>
+          </fieldset>
+        </fieldset>
+      </form>
+
+      <aside aria-label="Edition">
+        <div class="edition-head">
+          <h2>In this edition</h2>
+          <a href="/wire/" target="_blank" rel="noopener">Archive ↗</a>
+        </div>
+        <p class="hint" id="edition-info">Private to this machine</p>
+        <label class="search"><span class="visually-hidden">Find stories</span><input id="search" type="search" placeholder="Search by headline or symbol" disabled></label>
+        <p id="search-status" class="visually-hidden" role="status"></p>
+        <ol id="stories"></ol>
+        <button type="button" class="link" id="show-more" hidden>Show more stories</button>
+        <div class="history">
+          <h3 class="eyebrow">Edition history</h3>
+          <p id="release" class="hint"></p>
+          <button type="button" class="link" id="restore" disabled>Restore previous edition</button>
+        </div>
+      </aside>
+    </div>
+  </main>
+  <footer class="wrap">Wire Desk <span>Local drafts and editions stay private.</span></footer>
+  <dialog id="confirm" aria-labelledby="dialog-title" aria-describedby="dialog-text">
+    <h2 id="dialog-title"></h2>
+    <p id="dialog-text"></p>
+    <form method="dialog" class="actions"><button value="cancel" autofocus>Cancel</button><button id="proceed" class="primary" value="yes">Confirm</button></form>
+  </dialog>
+</body>
+</html>
